@@ -70,25 +70,25 @@ pacstrap -i /mnt base base-devel
 
 
 ### FSTAB
-# genfstab -U /mnt >> /mnt/etc/fstab
+$ genfstab -U /mnt >> /mnt/etc/fstab
 
 
 ### CHROOT
-# arch-chroot /mnt
+$ arch-chroot /mnt
 
 
 
 ### Local
 /etc/locale.gen UNCOMMENT
-# locale-gen
+$ locale-gen
 
-#echo LANG=en_US.UTF-8 > /etc/locale.conf
+$ echo LANG=en_US.UTF-8 > /etc/locale.conf
 
 
 ### Time Zone
-# ln -sf /usr/share/zoneinfo/Region/City /etc/localtime
+$ ln -sf /usr/share/zoneinfo/Region/City /etc/localtime
 
-# hwclock --systohc
+$ hwclock --systohc
 
 
 
@@ -99,37 +99,37 @@ pacstrap -i /mnt base base-devel
 
 ### Grub
 
-#pacman -S grub-bios grub efibootmgr
+$ pacman -S grub-bios grub efibootmgr
 
-# grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=grub
+$ grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=grub
 
-##grub-install /dev/sda
+$ grub-install /dev/sda
 
-#mkinitcpio -p linux
+$ mkinitcpio -p linux
 
-#grub-mkconfig -o /boot/grub/grub.cfg
+$ grub-mkconfig -o /boot/grub/grub.cfg
 
 **...................................................**
 
 ### User group
 
-#useradd -m -G wheel -s /bin/bash soo
-#passwd soo
+$ useradd -m -G wheel -s /bin/bash soo
+$ passwd soo
 
 ### Sudo
 
-#visudo
+$ visudo
 
 
 ### Hostname
 
-#echo Arch > /etc/hostname
-#nano /etc/hotsname
+$ echo Arch > /etc/hostname
+$ nano /etc/hotsname
 
 
 ### Multilib
 
-#nano /etc/pacman.conf
+$ nano /etc/pacman.conf
 
 
 ### Networking Packages 
@@ -137,7 +137,7 @@ pacstrap -i /mnt base base-devel
 
 iw wpa_supplicant dialog ppp network-manager-applet
 
-#systemctl enable NetworkManager
+$ systemctl enable NetworkManager
 
 
 
@@ -208,8 +208,8 @@ Lightdm lightdm-gtk-greeter lightdm-gtk-greeter-setting
 
 xfce4 xfce4-goodies
 
-#cp /etc/X11/xinit/xinitrc ~/.xinitrc
-# add exec startxfce4
+$cp /etc/X11/xinit/xinitrc ~/.xinitrc
+$ add exec startxfce4
 
 ### Others
 
